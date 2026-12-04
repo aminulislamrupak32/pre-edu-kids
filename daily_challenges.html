@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Daily Challenge</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <style>
+    body {
+      background-color: #fef9f4;
+      font-family: 'Comic Sans MS', cursive;
+    }
+    .challenge-card {
+      border-radius: 20px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+      padding: 30px;
+      background-color: #fff;
+      margin-top: 30px;
+    }
+    .challenge-img {
+      width: 100%;
+      max-width: 300px;
+      margin: 20px auto;
+      display: block;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container text-center">
+  <h2 class="mt-5">🎯 Today's Daily Challenge!</h2>
+  <div class="challenge-card" id="challengeCard">
+    <!-- Challenge content will be inserted here -->
+  </div>
+
+  <div style="margin-top: 100px; text-align: center;">
+    <a href="/pre_edu_platform/child_dashboard.php" style="
+      display: inline-block;
+      padding: 12px 24px;
+      background-color: #007bff;
+      color: white;
+      text-decoration: none;
+      border-radius: 8px;
+      font-size: 18px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      transition: background-color 0.3s ease;
+    " onmouseover="this.style.backgroundColor='#0056b3'"
+       onmouseout="this.style.backgroundColor='#007bff'">
+      🔙 Back to Dashboard
+    </a>
+  </div>
+  
+</div>
+
+<script>
+  const challenges = [
+    {
+      title: "🟡 Color Hunt!",
+      task: "Find 3 things that are <strong>yellow</strong> around you.",
+      image: "assets/yellow_challenge.png"
+    },
+    {
+      title: "🦁 Animal Sounds!",
+      task: "Make the sound of a <strong>lion</strong> and a <strong>dog</strong>!",
+      image: "assets/animal_challenge.png"
+    },
+    {
+      title: "📦 Shape Finder!",
+      task: "Can you find something shaped like a <strong>circle</strong>?",
+      image: "assets/shape_challenge.png"
+    },
+    {
+      title: "🔢 Number Fun!",
+      task: "Count loudly from 1 to 10.",
+      image: "assets/numbers_challenge.png"
+    },
+    {
+      title: "🎵 Sing Along!",
+      task: "Sing your favorite song with your parent.",
+      image: "assets/sing_challenge.png"
+    }
+  ];
+
+  // Generate a consistent "random" index based on today's date
+  const today = new Date();
+  const seed = today.getFullYear() + today.getMonth() + today.getDate();
+  const randomIndex = seed % challenges.length;
+  const challenge = challenges[Math.floor(Math.random() * challenges.length)];
+
+
+  document.getElementById('challengeCard').innerHTML = `
+    <h4>${challenge.title}</h4>
+    <p>${challenge.task}</p>
+    <img src="${challenge.image}" alt="Challenge Image" class="challenge-img" />
+    <button class="btn btn-success mt-3" onclick="alert('Well done! ⭐')">I Did It!</button>
+  `;
+</script>
+
+
+</body>
+</html>
