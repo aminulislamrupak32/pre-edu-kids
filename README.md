@@ -20,6 +20,9 @@ The project aims to combine entertainment with early learning through a simple, 
 **Website:** https://preedukids.ct.ws/
 
 The application is hosted on InfinityFree, while this repository maintains the project's source code.
+<img width="1900" height="873" alt="image" src="https://github.com/user-attachments/assets/6ac97e0e-5857-481a-95a7-3917ff733de8" />
+
+
 
 ## ✨ Key Features
 
